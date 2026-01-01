@@ -467,6 +467,7 @@ class Buffer:
             return (recv_x, recv_x_scales) if x_scales is not None else recv_x, None, None, None, None, EventOverlap(event)
         else:
             assert num_tokens_per_rank is not None and is_token_in_rank is not None and num_tokens_per_expert is not None
+            print(f"num_tokens_per_rank: {num_tokens_per_rank}, num_tokens_per_rdma_rank: {num_tokens_per_rdma_rank}, is_token_in_rank: {is_token_in_rank}, num_tokens_per_expert: {num_tokens_per_expert}")
             recv_x, recv_x_scales, recv_topk_idx, recv_topk_weights, num_recv_tokens_per_expert_list, \
                 rdma_channel_prefix_matrix, gbl_channel_prefix_matrix, \
                 recv_rdma_channel_prefix_matrix, recv_rdma_rank_prefix_sum, \

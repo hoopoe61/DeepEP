@@ -93,6 +93,7 @@ class Buffer:
 
         # Synchronize NVSHMEM unique IDs
         root_unique_id = None
+        print(f"self.runtime.get_num_rdma_ranks(): {self.runtime.get_num_rdma_ranks()}, low_latency_mode: {low_latency_mode}")
         if self.runtime.get_num_rdma_ranks() > 1 or low_latency_mode:
             # Enable IBGDA
             assert num_qps_per_rank > 0

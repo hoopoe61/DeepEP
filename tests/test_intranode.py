@@ -10,7 +10,28 @@ from utils import init_dist, bench, calc_diff, inplace_unique, per_token_cast_to
 # Test compatibility with low latency functions
 import test_low_latency
 
+'''
+调用逻辑:
+File "/home/dpsk_a2a/DeepEP/tests/test_intranode.py", line 245, in test_loop
 
+test_main(args, i, local_rank, num_ranks, rank, buffer, group)
+
+File "/usr/local/lib/python3.12/dist-packages/deep_ep-1.2.1+f7007cd-py3.12-linux-x86_64.egg/deep_ep/buffer.py", line 361, in dispatch
+
+return self.internode_dispatch(x, handle, num_tokens_per_rank, num_tokens_per_rdma_rank, is_token_in_rank, num_tokens_per_expert,
+
+File "/home/dpsk_a2a/DeepEP/tests/test_intranode.py", line 98, in test_main
+
+recv_x, recv_topk_idx, recv_topk_weights, recv_num_tokens_per_expert_list, handle, event = buffer.dispatch(**dispatch_args)
+
+File "/usr/lib/python3.12/multiprocessing/spawn.py", line 122, in spawn_main
+
+exitcode = _main(fd, parent_sentinel)
+
+File "/usr/local/lib/python3.12/dist-packages/deep_ep-1.2.1+f7007cd-py3.12-linux-x86_64.egg/deep_ep/buffer.py", line 471, in internode_dispatch
+
+traceback.print_stack()
+'''
 # noinspection PyShadowingNames
 def test_main(args: argparse.Namespace, num_sms: int, local_rank: int, num_ranks: int, rank: int,
               buffer: deep_ep.Buffer, group: dist.ProcessGroup):

@@ -36,6 +36,7 @@ Buffer::Buffer(int rank, int num_ranks, int64_t num_nvl_bytes, int64_t num_rdma_
     // NUM_MAX_NVL_PEERS=8
     rdma_rank = rank / NUM_MAX_NVL_PEERS, nvl_rank = rank % NUM_MAX_NVL_PEERS;
     num_rdma_ranks = std::max(1, num_ranks / NUM_MAX_NVL_PEERS), num_nvl_ranks = std::min(num_ranks, NUM_MAX_NVL_PEERS);
+    printf("rank: %d, num_ranks: %d, num_rdma_ranks: %d, num_nvl_ranks: %d, rdma_rank: %d, nvl_rank: %d\n", rank, num_ranks, num_rdma_ranks, num_nvl_ranks, rdma_rank, nvl_rank);
 #ifdef DISABLE_NVSHMEM
     EP_HOST_ASSERT(num_rdma_ranks == 1 and not low_latency_mode and "NVSHMEM is disabled during compilation");
 #endif

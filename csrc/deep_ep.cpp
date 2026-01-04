@@ -97,6 +97,7 @@ bool Buffer::is_available() const {
 }
 
 bool Buffer::is_internode_available() const {
+    printf("is_internode_available: %d\n", is_available() and num_ranks > NUM_MAX_NVL_PEERS);
     return is_available() and num_ranks > NUM_MAX_NVL_PEERS;
 }
 
